@@ -1,0 +1,15 @@
+{% macro campoNuevo(field) %}
+
+<label for="{{ field.id }}">
+{{ field.label.text }}
+</label>
+
+{{ field(class="border rounded p-2 w-full") }}
+
+{% if field.errors %}
+{% for error in field.errors %}
+<p style="color:red">{{error}}</p>
+{% endfor %}
+{% endif %}
+
+{% endmacro %}

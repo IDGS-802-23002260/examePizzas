@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h2>Ventas por mes</h2>
+
+<form method="POST">
+
+<select name="mes">
+
+<option value="January">Enero</option>
+<option value="February">Febrero</option>
+<option value="March">Marzo</option>
+<option value="April">Abril</option>
+<option value="May">Mayo</option>
+<option value="June">Junio</option>
+<option value="July">Julio</option>
+<option value="August">Agosto</option>
+<option value="September">Septiembre</option>
+<option value="October">Octubre</option>
+<option value="November">Noviembre</option>
+<option value="December">Diciembre</option>
+
+</select>
+
+<button type="submit">Consultar</button>
+
+</form>
+
+<table border="1">
+
+<tr>
+<th>Cliente</th>
+<th>Fecha</th>
+<th>Total</th>
+</tr>
+
+{% for v in ventas %}
+
+<tr>
+<td>{{v.Clientes.nombre}}</td>
+<td>{{v.Pedidos.fecha}}</td>
+<td>${{v.Pedidos.total}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<h3>Total acumulado: ${{total}}</h3>
+
+<br>
+
+<a href="{{url_for('index')}}">Volver</a>
+
+{% endblock %}

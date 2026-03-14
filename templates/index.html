@@ -1,0 +1,93 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h2>Registrar Pedido</h2>
+
+<form method="POST">
+
+{{form.hidden_tag()}}
+
+<label>Nombre</label>
+{{form.nombre}}
+
+<label>Dirección</label>
+{{form.direccion}}
+
+<label>Teléfono</label>
+{{form.telefono}}
+
+<h3>Tamaño de pizza</h3>
+
+{{form.tamano}}
+
+<h3>Ingredientes</h3>
+
+{{form.ingredientes}}
+
+<label>Cantidad</label>
+{{form.cantidad}}
+
+{{form.agregar}}
+
+</form>
+
+
+<h2>Detalle del pedido</h2>
+
+<table>
+
+<tr>
+<th>Tamaño</th>
+<th>Ingredientes</th>
+<th>Cantidad</th>
+<th>Subtotal</th>
+<th>Acción</th>
+</tr>
+
+{% for p in pedidos %}
+
+<tr>
+<td>{{p.tamano}}</td>
+<td>{{p.ingredientes}}</td>
+<td>{{p.cantidad}}</td>
+<td>${{p.subtotal}}</td>
+
+<td>
+<a href="/quitar/{{loop.index0}}">
+<button>Quitar</button>
+</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+
+<form action="/terminar" method="POST">
+
+<input type="hidden" name="nombre" value="{{form.nombre.data}}">
+<input type="hidden" name="direccion" value="{{form.direccion.data}}">
+<input type="hidden" name="telefono" value="{{form.telefono.data}}">
+
+<br>
+
+<button type="submit">Terminar Pedido</button>
+
+</form>
+
+<hr>
+
+<h3>Consultas</h3>
+
+<a href="{{url_for('ventas_dia')}}">
+<button>Ventas por día</button>
+</a>
+
+<a href="{{url_for('ventas_mes')}}">
+<button>Ventas por mes</button>
+</a>
+
+{% endblock %}

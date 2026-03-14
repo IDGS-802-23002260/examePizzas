@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h2>Ventas por día</h2>
+
+<form method="POST">
+
+<select name="dia">
+
+<option value="Monday">Lunes</option>
+<option value="Tuesday">Martes</option>
+<option value="Wednesday">Miércoles</option>
+<option value="Thursday">Jueves</option>
+<option value="Friday">Viernes</option>
+<option value="Saturday">Sábado</option>
+<option value="Sunday">Domingo</option>
+
+</select>
+
+<button type="submit">Consultar</button>
+
+</form>
+
+<table border="1">
+
+<tr>
+<th>Cliente</th>
+<th>Fecha</th>
+<th>Total</th>
+</tr>
+
+{% for v in ventas %}
+
+<tr>
+<td>{{v.Clientes.nombre}}</td>
+<td>{{v.Pedidos.fecha}}</td>
+<td>${{v.Pedidos.total}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="{{url_for('index')}}">Volver</a>
+
+{% endblock %}
